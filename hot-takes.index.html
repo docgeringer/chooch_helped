@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hot Takes — Chooch Helped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #ffffff;
+  --bg2: #f5f5f3;
+  --bg3: #efefec;
+  --text: #1a1a18;
+  --text2: #5a5a56;
+  --text3: #9a9a94;
+  --border: rgba(0,0,0,0.12);
+  --border2: rgba(0,0,0,0.22);
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --font: 'Inter', sans-serif;
+  --mono: 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1a;
+    --bg2: #252523;
+    --bg3: #2e2e2b;
+    --text: #e8e8e2;
+    --text2: #9a9a94;
+    --text3: #666662;
+    --border: rgba(255,255,255,0.1);
+    --border2: rgba(255,255,255,0.2);
+  }
+}
+body { font-family: var(--font); background: var(--bg3); color: var(--text); min-height: 100vh; padding: 2rem 1rem 4rem; }
+#app { max-width: 660px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.sub { font-size: 13px; color: var(--text2); margin-bottom: 1.25rem; }
+.intro { background: var(--bg2); border-radius: var(--radius-lg); border: 0.5px solid var(--border); padding: .85rem 1rem; margin-bottom: 1.5rem; font-size: 13px; color: var(--text2); line-height: 1.6; }
+.intro strong { font-weight: 500; color: var(--text); }
+.progress-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.prog-label { font-size: 13px; color: var(--text2); }
+.prog-label span { font-weight: 500; color: var(--text); }
+.claim-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1.25rem; }
+.claim-num { font-size: 11px; font-weight: 500; color: var(--text3); letter-spacing: .04em; text-transform: uppercase; margin-bottom: .5rem; }
+.claim-text { font-size: 16px; color: var(--text); line-height: 1.6; margin-bottom: 1.25rem; font-style: italic; }
+.spectrum-label { display: flex; justify-content: space-between; margin-bottom: .4rem; }
+.spectrum-label span { font-size: 11px; color: var(--text3); }
+.spectrum-track { position: relative; height: 36px; background: var(--bg2); border-radius: var(--radius-md); border: 0.5px solid var(--border); margin-bottom: 1rem; cursor: pointer; user-select: none; }
+.spectrum-fill-s { position: absolute; top: 0; height: 100%; border-radius: var(--radius-md); background: #EAF3DE; transition: width .1s, left .1s; }
+.spectrum-fill-c { position: absolute; right: 0; top: 0; height: 100%; border-radius: var(--radius-md); background: #FCEBEB; transition: width .1s; }
+.spectrum-thumb { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--border2); cursor: grab; z-index: 2; }
+.spectrum-thumb:active { cursor: grabbing; }
+.spectrum-center { position: absolute; left: 50%; top: 0; width: 0.5px; height: 100%; background: var(--border2); }
+.position-label { text-align: center; font-size: 12px; font-weight: 500; margin-bottom: .85rem; min-height: 18px; }
+.pos-supports { color: #3B6D11; }
+.pos-leans-supports { color: #639922; }
+.pos-neutral { color: var(--text3); }
+.pos-leans-contradicts { color: #A32D2D; }
+.pos-contradicts { color: #791F1F; }
+textarea { width: 100%; font-size: 13px; padding: .65rem .85rem; border-radius: var(--radius-md); border: 0.5px solid var(--border2); background: var(--bg); color: var(--text); line-height: 1.5; resize: vertical; min-height: 80px; font-family: var(--font); margin-bottom: .85rem; }
+textarea:focus { outline: none; border-color: var(--border2); box-shadow: 0 0 0 2px rgba(0,0,0,.06); }
+.btn-row { display: flex; justify-content: flex-end; gap: 8px; }
+button { font-size: 13px; padding: 6px 16px; border-radius: var(--radius-md); border: 0.5px solid var(--border2); background: transparent; cursor: pointer; color: var(--text); font-family: var(--font); }
+button:hover { background: var(--bg2); }
+.btn-primary { background: var(--text); color: var(--bg); border-color: transparent; }
+.btn-primary:hover { opacity: .85; }
+.completed-claim { background: var(--bg); border: 0.5px solid var(--border); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; padding: 1rem 1.25rem; margin-bottom: .75rem; }
+.completed-claim.supports { border-left: 3px solid #639922; }
+.completed-claim.leans-supports { border-left: 3px solid #97C459; }
+.completed-claim.neutral { border-left: 3px solid var(--border2); }
+.completed-claim.leans-contradicts { border-left: 3px solid #F09595; }
+.completed-claim.contradicts { border-left: 3px solid #E24B4A; }
+.cc-claim { font-size: 13px; font-style: italic; color: var(--text); margin-bottom: .4rem; line-height: 1.5; }
+.cc-verdict { font-size: 11px; font-weight: 500; margin-bottom: .35rem; }
+.cc-reason { font-size: 12px; color: var(--text2); line-height: 1.45; }
+.results-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-top: 1.5rem; }
+.results-card h2 { font-size: 18px; font-weight: 500; margin-bottom: .25rem; }
+.rc-sub { font-size: 13px; color: var(--text2); margin-bottom: 1.25rem; }
+.score-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 1.25rem; }
+.score-box { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: .75rem; text-align: center; }
+.score-box .sc-n { font-size: 24px; font-weight: 500; color: var(--text); }
+.score-box .sc-l { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.divider { height: 0.5px; background: var(--border); margin: 1rem 0; }
+.share-note { font-size: 12px; color: var(--text3); text-align: center; margin-top: .85rem; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Hot takes — <em>Chooch Helped</em></h1>
+  <p class="sub">by Andrea L. Rogers, illustrated by Rebecca Lee Kunz</p>
+  <div class="intro">
+    <strong>How to play:</strong> You'll see 8 interpretive claims about the book. For each one, drag the slider to show where you stand — from "the book supports this" to "the book contradicts this" — then write a sentence or two explaining what in the text or illustrations led you there. At the end you'll get a results card to screenshot and share with your group.
+  </div>
+  <div id="main"></div>
+</div>
+<script>
+const CLAIMS = [
+  { id:0, text:"Sissy is the real main character of this book, not Chooch." },
+  { id:1, text:"The book treats Chooch's messes as something to celebrate, not just tolerate." },
+  { id:2, text:"The Cherokee language in the book is primarily there to teach readers Cherokee words." },
+  { id:3, text:"By the end of the book, Sissy has genuinely changed her feelings about her brother." },
+  { id:4, text:"The adults in this book are just as important to its meaning as the two children." },
+  { id:5, text:"The book's repeated pattern — Chooch helps, something goes wrong — is more about Sissy's growth than Chooch's." },
+  { id:6, text:"The collage illustrations make this book feel like it belongs to a specific community, not a universal audience." },
+  { id:7, text:"This book would mean something different to a Cherokee reader than to a non-Cherokee reader." }
+];
+const VERDICTS = [
+  { label:"The book supports this", cls:"supports", range:[0,20] },
+  { label:"The book leans toward this", cls:"leans-supports", range:[20,40] },
+  { label:"The book is ambiguous here", cls:"neutral", range:[40,60] },
+  { label:"The book leans against this", cls:"leans-contradicts", range:[60,80] },
+  { label:"The book contradicts this", cls:"contradicts", range:[80,101] }
+];
+let current=0, answers={}, sliderVal=50, dragging=false;
+function getVerdict(v){ return VERDICTS.find(x=>v>=x.range[0]&&v<x.range[1]); }
+function renderCurrent(){
+  if(current>=CLAIMS.length){renderResults();return;}
+  const c=CLAIMS[current];
+  sliderVal=answers[c.id]?.val??50;
+  document.getElementById('main').innerHTML=`
+    <div class="progress-row"><p class="prog-label">Claim <span>${current+1}</span> of <span>${CLAIMS.length}</span></p></div>
+    ${current>0?renderPrev():''}
+    <div class="claim-card">
+      <p class="claim-num">Claim ${current+1}</p>
+      <p class="claim-text">"${c.text}"</p>
+      <div class="spectrum-label"><span>The book supports this</span><span>The book contradicts this</span></div>
+      <div class="spectrum-track" id="track">
+        <div class="spectrum-fill-s" id="fill-s"></div>
+        <div class="spectrum-fill-c" id="fill-c"></div>
+        <div class="spectrum-center"></div>
+        <div class="spectrum-thumb" id="thumb"></div>
+      </div>
+      <p class="position-label" id="pos-label"></p>
+      <textarea id="reason" placeholder="Point to a specific moment in the text or illustrations that led you here...">${answers[c.id]?.reason||''}</textarea>
+      <div class="btn-row">
+        ${current>0?'<button onclick="goBack()">Back</button>':''}
+        <button class="btn-primary" onclick="submitClaim()">${current===CLAIMS.length-1?'See my results':'Next claim'}</button>
+      </div>
+    </div>`;
+  updateSliderUI();
+  setupSlider();
+}
+function renderPrev(){
+  const p=answers[CLAIMS[current-1].id];
+  if(!p)return'';
+  const v=getVerdict(p.val);
+  return`<div class="completed-claim ${v.cls}" style="margin-bottom:1rem">
+    <p class="cc-claim">"${CLAIMS[current-1].text}"</p>
+    <p class="cc-verdict pos-${v.cls}">${v.label}</p>
+    <p class="cc-reason">${p.reason}</p>
+  </div>`;
+}
+function updateSliderUI(){
+  const t=document.getElementById('thumb');
+  const fs=document.getElementById('fill-s');
+  const fc=document.getElementById('fill-c');
+  const pl=document.getElementById('pos-label');
+  if(!t)return;
+  t.style.left=sliderVal+'%';
+  if(sliderVal<=50){fs.style.left=sliderVal+'%';fs.style.width=(50-sliderVal)+'%';fc.style.width='0%';}
+  else{fs.style.width='0%';fc.style.width=(sliderVal-50)+'%';}
+  const v=getVerdict(sliderVal);
+  pl.className='position-label pos-'+v.cls;
+  pl.textContent=v.label;
+}
+function setupSlider(){
+  const track=document.getElementById('track');
+  if(!track)return;
+  function pct(e){const r=track.getBoundingClientRect();const cx=e.touches?e.touches[0].clientX:e.clientX;return Math.round(Math.max(0,Math.min(100,((cx-r.left)/r.width)*100)));}
+  track.addEventListener('mousedown',e=>{dragging=true;sliderVal=pct(e);updateSliderUI();});
+  track.addEventListener('touchstart',e=>{dragging=true;sliderVal=pct(e);updateSliderUI();},{passive:true});
+  document.addEventListener('mousemove',e=>{if(dragging){sliderVal=pct(e);updateSliderUI();}});
+  document.addEventListener('touchmove',e=>{if(dragging){sliderVal=pct(e);updateSliderUI();}},{passive:true});
+  document.addEventListener('mouseup',()=>dragging=false);
+  document.addEventListener('touchend',()=>dragging=false);
+}
+function submitClaim(){
+  const r=document.getElementById('reason').value.trim();
+  if(!r){document.getElementById('reason').style.borderColor='#E24B4A';return;}
+  answers[CLAIMS[current].id]={val:sliderVal,reason:r};
+  current++;renderCurrent();
+}
+function goBack(){if(current>0){current--;renderCurrent();}}
+function renderResults(){
+  let sup=0,amb=0,con=0;
+  CLAIMS.forEach(c=>{const v=answers[c.id]?.val??50;if(v<40)sup++;else if(v<=60)amb++;else con++;});
+  const rows=CLAIMS.map(c=>{const a=answers[c.id];const v=getVerdict(a.val);return`<div class="completed-claim ${v.cls}"><p class="cc-claim">"${c.text}"</p><p class="cc-verdict pos-${v.cls}">${v.label}</p><p class="cc-reason">${a.reason}</p></div>`;}).join('');
+  document.getElementById('main').innerHTML=`
+    <div class="results-card">
+      <h2>Your results</h2>
+      <p class="rc-sub">Chooch Helped &middot; Hot Takes</p>
+      <div class="score-grid">
+        <div class="score-box"><p class="sc-n" style="color:#3B6D11">${sup}</p><p class="sc-l">Book supports</p></div>
+        <div class="score-box"><p class="sc-n">${amb}</p><p class="sc-l">Ambiguous</p></div>
+        <div class="score-box"><p class="sc-n" style="color:#A32D2D">${con}</p><p class="sc-l">Book contradicts</p></div>
+      </div>
+      <div class="divider"></div>
+      ${rows}
+      <p class="share-note">Screenshot this page and post it to your group discussion.<br>Look for claims where your group landed in different places &mdash; those are worth talking about.</p>
+    </div>
+    <div style="margin-top:1rem;text-align:center"><button onclick="restart()">Start over</button></div>`;
+}
+function restart(){current=0;answers={};renderCurrent();}
+renderCurrent();
+</script>
+</body>
+</html>
